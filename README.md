@@ -1,32 +1,34 @@
-# Motionity
+# Studio Motion
 
-![Preview](preview.gif)<br><br>
-The web-based motion graphics editor for everyone 📽
+A free motion editor in the browser, for quick shots such as button clicks, card pops and text reveals. It is a fork of [Motionity](https://github.com/alyssaxuu/motionity) by Alyssa X, released under the same MIT licence.
 
-Motionity is a free and open source animation editor in the web. It's a mix of After Effects and Canva, with powerful features like keyframing, masking, filters, and more, and integrations to browse for assets to easily drag and drop into your video.
+## Run it
 
-👉 [Try it now](https://motionity.app) for free, or [read the guide in Notion](https://motionity.notion.site/Get-started-with-Motionity-bc2a2017670d4ec6a44d5ff760ca4656)
+No build step. Serve the `src` folder and open it in Chrome:
 
-<a href="https://www.producthunt.com/posts/motionity?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-motionity" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=357641&theme=light" alt="Motionity - The&#0032;web&#0045;based&#0032;motion&#0032;graphics&#0032;editor&#0032;for&#0032;everyone | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
+```
+python -m http.server 5190 --bind 127.0.0.1 --directory src
+```
 
-> You can support this project (and many others) through [GitHub Sponsors](https://github.com/sponsors/alyssaxuu)! ❤️
+## What this fork adds
 
-Made by [Alyssa X](https://twitter.com/alyssaxuu)
+- **Spring easing.** `Spring` and `Soft spring` in the easing menu, plus `Ease out expo`.
+- **Working easing menu.** Several options had misspelled names and did nothing. They work now.
+- **Scripted scenes.** `StudioMotion.setup`, `addImage` and `animate` build a shot from code.
+- **Transparent export.** `StudioMotion.exportFrame` returns one PNG frame with alpha and motion blur, ready for a compositor.
 
-## Features
+```js
+StudioMotion.setup({ width: 1080, height: 1080, duration: 3000 });
+const card = await StudioMotion.addImage('card.png', { x: 540, y: 400, width: 920 });
+StudioMotion.animate(card, {
+  scale: [[0, 0.6], [1200, 1, 'spring(1, 180, 14, 0)']],
+  opacity: [[0, 0], [120, 1, 'easeOutQuad']],
+});
+const png = await StudioMotion.exportFrame(12, { fps: 60 });
+```
 
-⚡️ Keyframing with custom easing<br>
-🎚 Image and video filters (adjustments, blur, chroma key...)<br>
-✂️ Trim and cut videos<br>
-👀 Layer masking<br>
-🔊 Audio support<br>
-🔍 Search for images, videos, shapes and more<br>
-✨ Text animation (typewriter, scale, fade...)<br>
-💥 Lottie support<br>
-🧩 Pixabay integration<br>
-...and much more - all for free & no sign in needed!
+Each keyframe is `[time in ms, value, easing]`. The easing describes the move that arrives at that keyframe. Leave about one second before a spring keyframe so it can settle.
 
-#
+## Licence
 
-Feel free to reach out to me through email at hi@alyssax.com or [on Twitter](https://twitter.com/alyssaxuu) if you have any questions or feedback! Hope you find this useful 💜
- 
+MIT. Copyright (c) 2022 Alyssa X. See [LICENSE](LICENSE).
